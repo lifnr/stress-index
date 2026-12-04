@@ -8,218 +8,195 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
 <style>
-/* Layout idea: a lookup bar on top, one or two county cards below with identical rows so two counties line up. */
+/* Compact by default: one dense card per county (score, band, three pillars). "Full data" opens indicators, reference columns and key data. */
 :root{
-  --bg:#f4f6f8; --card:#ffffff; --ink:#18232d; --muted:#5d6b78; --line:#dde3e9; --track:#e6ebf0;
+  --bg:#f4f6f8; --card:#fff; --ink:#18232d; --muted:#5d6b78; --line:#dde3e9; --track:#e6ebf0;
   --a:#1c6e8c; --b:#8a4fa8; --accent:#1c6e8c;
-  --s0:#cfe3d4; --s1:#e9dfa6; --s2:#f0b66b; --s3:#dd7447; --s4:#b3262f;
+  --s0:#6fae82; --s1:#bdb55a; --s2:#e0a24e; --s3:#d9743f; --s4:#b3262f;
   --font-body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif; --font-display:"Source Serif 4",Georgia,serif;
   color-scheme:light;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#10171d; --card:#18222b; --ink:#e7edf2; --muted:#9aa9b6; --line:#2a3743; --track:#2a3743;
-    --a:#5fb4d3; --b:#c596dd; --accent:#5fb4d3;
-    --s0:#4f8f63; --s1:#b3a54a; --s2:#d8993f; --s3:#d9693f; --s4:#e0505a; color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
   --bg:#10171d; --card:#18222b; --ink:#e7edf2; --muted:#9aa9b6; --line:#2a3743; --track:#2a3743;
-  --a:#5fb4d3; --b:#c596dd; --accent:#5fb4d3;
-  --s0:#4f8f63; --s1:#b3a54a; --s2:#d8993f; --s3:#d9693f; --s4:#e0505a; color-scheme:dark;
-}
+  --a:#5fb4d3; --b:#c596dd; --accent:#5fb4d3; --s0:#4f8f63; --s1:#b3a54a; --s2:#d8993f; --s3:#d9693f; --s4:#e0505a; color-scheme:dark;}}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.45}
-.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 48px}
-h1{font-family:var(--font-display);font-size:28px;margin:0 0 2px;text-wrap:balance}
-.sub{color:var(--muted);margin:0 0 16px}
-.bar-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
-.field{display:flex;flex-direction:column;gap:4px;flex:1 1 260px;min-width:0}
-.field label{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
-.field.a label{color:var(--a)} .field.b label{color:var(--b)}
-input[type=text]{font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
-input[type=text]:focus-visible,.toggle input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.toggle{display:flex;align-items:center;gap:8px;padding-bottom:9px;font-weight:600;cursor:pointer}
-.toggle input{width:18px;height:18px;accent-color:var(--accent)}
-.hint{font-size:13px;color:var(--muted);margin:8px 2px 0}
-.h2h{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline}
-.h2h b{font-variant-numeric:tabular-nums}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:14px;margin-top:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;border-top:4px solid var(--accent);min-width:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:14px;line-height:1.4}
+.wrap{max-width:900px;margin:0 auto;padding:12px 12px 24px}
+.top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.top h1{font-family:var(--font-display);font-size:17px;margin:0 6px 0 0;white-space:nowrap}
+.field{flex:1 1 190px;min-width:0}
+.field input{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.field.a input{border-left:4px solid var(--a)} .field.b input{border-left:4px solid var(--b)}
+input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chk{display:flex;align-items:center;gap:6px;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap}
+.chk input{accent-color:var(--accent);width:16px;height:16px}
+.sub{color:var(--muted);font-size:12px;margin:6px 2px 0}
+.h2h{margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 12px;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:12px;min-width:0}
 .card.a{border-top-color:var(--a)} .card.b{border-top-color:var(--b)}
-.head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.head h2{font-family:var(--font-display);font-size:22px;margin:0;text-wrap:balance}
-.head .fips{color:var(--muted);font-size:13px}
-.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:700;font-size:13px;white-space:nowrap;color:#fff}
+.head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.head h2{font-family:var(--font-display);font-size:17px;margin:0;line-height:1.2}
+.fips{color:var(--muted);font-size:11px}
+.pill{padding:2px 9px;border-radius:999px;font-weight:700;font-size:12px;color:#fff;white-space:nowrap}
 .pill.Low{background:#4f8f63}.pill.Guarded{background:#8f8a2c}.pill.Moderate{background:#c07f27}.pill.Elevated{background:#cc5f35}.pill.High{background:#b3262f}.pill.none{background:var(--muted)}
-.score{display:flex;align-items:baseline;gap:14px;margin:12px 0 4px;flex-wrap:wrap}
-.score .num{font-family:var(--font-display);font-size:54px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
-.score .of{color:var(--muted);font-size:16px}
-.score .rank{font-size:15px}
-.notice{margin:10px 0;padding:10px 12px;border-radius:8px;background:var(--track);font-size:14px}
-.meter{position:relative;height:12px;border-radius:6px;margin:12px 0 4px;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
-.meter i{display:block;height:100%}
-.meter i:nth-child(1){background:var(--s0);border-radius:6px 0 0 6px}.meter i:nth-child(2){background:var(--s1)}.meter i:nth-child(3){background:var(--s2)}.meter i:nth-child(4){background:var(--s3)}.meter i:nth-child(5){background:var(--s4);border-radius:0 6px 6px 0}
-.meter .pin{position:absolute;top:-5px;width:4px;height:22px;background:var(--ink);border-radius:2px;transform:translateX(-2px)}
-.meterlab{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
-h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}
-.row{margin:0 0 11px}
-.row .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.row .lab{font-weight:600}
-.row .lab small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.row .val{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.row .val small{display:block;color:var(--muted);font-size:12px}
-.track{position:relative;height:9px;background:var(--track);border-radius:5px;margin-top:5px;overflow:hidden}
-.track i{display:block;height:100%;border-radius:5px}
-.track b{position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--bg);opacity:.9}
-.pillar .lab{font-size:15px}
-.driver{font-size:14px;margin:10px 0 0}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
-th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}
+.score{display:flex;align-items:baseline;gap:8px;margin:8px 0 2px;flex-wrap:wrap}
+.num{font-family:var(--font-display);font-size:38px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.of{color:var(--muted)} .rank{font-size:13px}
+.meter{position:relative;height:8px;margin:8px 0 2px;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+.meter i{display:block;border-radius:2px}
+.meter i:nth-child(1){background:var(--s0)}.meter i:nth-child(2){background:var(--s1)}.meter i:nth-child(3){background:var(--s2)}.meter i:nth-child(4){background:var(--s3)}.meter i:nth-child(5){background:var(--s4)}
+.pin{position:absolute;top:-4px;width:3px;height:16px;background:var(--ink);border-radius:2px;transform:translateX(-1px)}
+.pil{display:grid;grid-template-columns:104px 1fr 28px;gap:8px;align-items:center;margin:5px 0;font-size:13px}
+.pil span:first-child{font-weight:600}.pil small{color:var(--muted);font-weight:400}
+.pil b{text-align:right;font-variant-numeric:tabular-nums}
+.track{height:7px;background:var(--track);border-radius:4px;overflow:hidden;position:relative}
+.track i{display:block;height:100%;border-radius:4px}
+.track u{position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--bg)}
+.drv{font-size:12.5px;color:var(--muted);margin:6px 0 0}.drv b{color:var(--ink)}
+.notice{margin:8px 0;padding:8px 10px;border-radius:8px;background:var(--track);font-size:13px}
+.more{margin-top:8px;font:inherit;font-size:13px;font-weight:600;color:var(--accent);background:none;border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer;width:100%}
+.more:hover{background:var(--track)}
+.full{margin-top:8px}
+.full[hidden]{display:none}
+h3{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px;border-bottom:1px solid var(--line);padding-bottom:3px}
+.ind{margin:0 0 8px}
+.ind .r{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ind .l{font-weight:600;font-size:13px}.ind .l small{display:block;font-weight:400;color:var(--muted);font-size:11px}
+.ind .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:13px}.ind .v small{display:block;color:var(--muted);font-size:11px}
+.ind.ref{opacity:.82}
+.grp{font-size:12px;font-weight:600;color:var(--muted);margin:8px 0 4px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:12.5px}
+th,td{padding:4px 3px;border-bottom:1px solid var(--line);text-align:right}
 th:first-child,td:first-child{text-align:left}
-th{font-size:12px;color:var(--muted);font-weight:600}
-td small{display:block;color:var(--muted);font-size:11px}
+th{font-size:11px;color:var(--muted);font-weight:600}
+td small{display:block;color:var(--muted);font-size:10.5px}
 .up{color:var(--s4)}.down{color:var(--s0)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .down{color:#7fc796}}
-:root[data-theme="dark"] .down{color:#7fc796}
-.foot{margin-top:22px;color:var(--muted);font-size:13px;max-width:900px}
-.tblwrap{overflow-x:auto}
+.foot{margin-top:12px;color:var(--muted);font-size:11.5px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>County Stress Lookup</h1>
-  <p class="sub" id="sub">Loading county data…</p>
-
-  <div class="bar-controls">
-    <div class="field a"><label for="inA">County</label><input type="text" id="inA" list="dl" autocomplete="off" placeholder="Type a county, e.g. Early County, GA"></div>
-    <label class="toggle"><input type="checkbox" id="cmp"> Compare with another county</label>
-    <div class="field b" id="fieldB" hidden><label for="inB">Compare with</label><input type="text" id="inB" list="dl" autocomplete="off" placeholder="Type a second county"></div>
+  <div class="top">
+    <h1>County Stress Lookup</h1>
+    <div class="field a"><input type="text" id="inA" list="dl" autocomplete="off" placeholder="County, e.g. Early County, GA" aria-label="County"></div>
+    <label class="chk"><input type="checkbox" id="cmp"> Compare</label>
+    <div class="field b" id="fieldB" hidden><input type="text" id="inB" list="dl" autocomplete="off" placeholder="Second county" aria-label="Second county"></div>
+    <label class="chk"><input type="checkbox" id="all"> Full data</label>
   </div>
   <datalist id="dl"></datalist>
-  <p class="hint">Pick from the list as you type. Higher scores mean more stress. Scores are percentile ranks among scored counties, so 50 is the middle county.</p>
-
+  <p class="sub" id="sub">Loading county data…</p>
   <div id="h2h" class="h2h" hidden></div>
   <div class="cards" id="cards" aria-live="polite"></div>
-
-  <p class="foot">Index v3: Labor 40%, Bankruptcy 35%, Business vitality 25%. Puerto Rico and counties with a labor force under 2,500 are not scored; they still show key data. Blank values mean the source withheld the figure or the change is not comparable (for example Connecticut geography, or a small baseline). Sources: BLS LAUS and QCEW, U.S. Courts F-5A, Census BFS, Zillow ZHVI. Periods: unemployment Sep 2026 (preliminary), QCEW 2026 Q2, bankruptcy 12 months to Sep 2026, home values Oct 2026.</p>
+  <p class="foot">Index v4. Seven indicators in three pillars, each pillar the average of its percentile scores; pillars weighted Labor 37.5%, Business 25%, Financial 37.5% (chosen so each has about equal influence). Higher = more stress; 50 is the middle county. Bands are quintiles of the score. Puerto Rico and counties with a labor force under 2,500 are not scored but show key data. Reference indicators are shown for context and carry no weight. The index describes current conditions and did not predict next-year deterioration in testing. Sources: BLS LAUS and QCEW, U.S. Courts F-5A, Census BFS, Zillow ZHVI, county mortgage data. Periods: unemployment Sep 2026 (preliminary), QCEW 2026 Q2, bankruptcy 12 months to Sep 2026.</p>
 </div>
 <script>
-const META = {"labels": ["Unemployment rate (latest month)", "Unemployment rate 12-month change (pp)", "Average employment 2026 Q2 vs 2025 Q2 (% change; decline = stress)", "Business bankruptcy filings per 10,000 establishments", "Nonbusiness filings per 1,000 labor force (12 mo to 2026-09)", "Change in nonbusiness filing rate vs prior matched 12 months (per 1,000 LF)", "Establishment count 2026 Q2 vs 2025 Q2 (% change; decline = stress)", "Retail + accommodation/food employment, YoY % (decline = stress)", "Retail + accommodation/food establishments, YoY % (decline = stress)", "Economic concentration: sector HHI of private employment (less diverse = stress)"], "weights": [10.0, 10.0, 20.0, 15.0, 10.0, 10.0, 10.0, 5.0, 3.0, 7.0], "pillars": ["Labor", "Labor", "Labor", "Bankruptcy", "Bankruptcy", "Bankruptcy", "Business vitality", "Business vitality", "Business vitality", "Business vitality"], "median": [3.7, -0.1, -0.0485, 13.2468, 2.9466, 0.3086, 0.8947, -0.3198, 0.0, 0.1168], "kd": [["Unemployment rate (%)", "pp", "Sep 2026 (prelim.) vs Sep 2025"], ["Labor force", "pct", "Sep 2026 vs Sep 2025"], ["Average employment", "pct", "2026 Q2 vs 2025 Q2"], ["Establishments", "pct", "2026 Q2 vs 2025 Q2"], ["Quarterly wages ($)", "pct", "2026 Q2 vs 2025 Q2"], ["Average weekly wage ($)", "pct", "2026 Q2 vs 2025 Q2"], ["Home value, ZHVI ($)", "pct", "Oct 2026 vs Oct 2025"], ["Bankruptcy filings, total", "pct", "12 mo to Sep 2026 vs Sep 2025"], ["Bankruptcy filings, business", "pct", "12 mo to Sep 2026 vs Sep 2025"], ["Bankruptcy filings, nonbusiness", "pct", "12 mo to Sep 2026 vs Sep 2025"], ["Business applications", "pct", "2025 vs 2024"]], "nScored": 2760, "nUniverse": 2764};
-const SHORT = [
-  {t:'Unemployment rate', dir:'higher = more stress', f:v=>fmt(v,1)+'%'},
-  {t:'Unemployment rate, 12-month change', dir:'increase = more stress', f:v=>sg(v,1)+' pp'},
-  {t:'Employment change, 2026 Q2 vs 2025 Q2', dir:'decline = more stress', f:v=>sg(v,1)+'%'},
-  {t:'Business bankruptcies per 10,000 establishments', dir:'higher = more stress', f:v=>fmt(v,1)},
-  {t:'Nonbusiness filings per 1,000 labor force', dir:'higher = more stress', f:v=>fmt(v,1)},
-  {t:'Change in nonbusiness filing rate', dir:'increase = more stress', f:v=>sg(v,2)+' per 1,000'},
-  {t:'Establishment count change, YoY', dir:'decline = more stress', f:v=>sg(v,1)+'%'},
-  {t:'Retail + food employment change, YoY', dir:'decline = more stress', f:v=>sg(v,1)+'%'},
-  {t:'Retail + food establishment change, YoY', dir:'decline = more stress', f:v=>sg(v,1)+'%'},
-  {t:'Sector concentration (HHI)', dir:'less diverse = more stress', f:v=>fmt(v,3)}
-];
-const PILLARS = ['Labor','Bankruptcy','Business vitality'];
-const BANDS = ['Low','Guarded','Moderate','Elevated','High'];
-const RAMP = ['#6fae82','#bdb55a','#e0a24e','#d9743f','#b3262f'];
-function fmt(v,d){ if(v==null||isNaN(v)) return '—'; return v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}); }
-function sg(v,d){ if(v==null||isNaN(v)) return '—'; const s=v>0?'+':(v<0?'−':''); return s+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}); }
-function ramp(score){ const i=Math.min(4,Math.floor(score/20)); return RAMP[i]; }
-function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
-let DATA=[]; const BYLABEL=new Map();
-function label(c){ return c.n+', '+c.s; }
+const MED=[3.7,-0.1,-0.0485,0.8947,13.2469,2.9465,0.3087], RMED=[-0.3198,0,0.1168,2.5669,11.4137,3.8625,1];
+const f1=(v,d)=>v==null||isNaN(v)?'—':v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const sg=(v,d)=>v==null||isNaN(v)?'—':(v>0?'+':v<0?'−':'')+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const IND=[
+ {t:'Unemployment rate',d:'higher = more stress',p:0,f:v=>f1(v,1)+'%'},
+ {t:'Unemployment rate, 12-month change',d:'increase = more stress',p:0,f:v=>sg(v,1)+' pp'},
+ {t:'Employment change, 2026 Q2 vs 2025 Q2',d:'decline = more stress',p:0,f:v=>sg(v,1)+'%'},
+ {t:'Establishment count change, 2026 Q2 vs 2025 Q2',d:'decline = more stress',p:1,f:v=>sg(v,1)+'%'},
+ {t:'Business filings per 10,000 establishments',d:'higher = more stress',p:2,f:v=>f1(v,1)},
+ {t:'Nonbusiness filings per 1,000 labor force',d:'higher = more stress',p:2,f:v=>f1(v,1)},
+ {t:'Change in nonbusiness filing rate',d:'increase = more stress',p:2,f:v=>sg(v,2)+' per 1,000'}];
+const REF=[
+ {t:'Retail + food employment change',f:v=>sg(v,1)+'%'},{t:'Retail + food establishment change',f:v=>sg(v,1)+'%'},
+ {t:'Sector concentration (HHI)',f:v=>f1(v,3)},{t:'Home value change, YoY',f:v=>sg(v,1)+'%'},
+ {t:'Business applications change',f:v=>sg(v,1)+'%'},{t:'Average weekly wage change',f:v=>sg(v,1)+'%'},
+ {t:'Mortgages 90+ days late (%)',f:v=>f1(v,2)+'%'}];
+const PIL=[{t:'Labor market',w:'37.5%'},{t:'Business',w:'25%'},{t:'Financial distress',w:'37.5%'}];
+const KD=[['Unemployment rate (%)','pp','Sep 2026 (prelim.) vs Sep 2025'],['Labor force','pct','Sep 2026 vs Sep 2025'],['Average employment','pct','2026 Q2 vs 2025 Q2'],['Establishments','pct','2026 Q2 vs 2025 Q2'],['Quarterly wages ($)','pct','2026 Q2 vs 2025 Q2'],['Average weekly wage ($)','pct','2026 Q2 vs 2025 Q2'],['Home value, ZHVI ($)','pct','Oct 2026 vs Oct 2025'],['Bankruptcy filings, total','pct','12 mo to Sep 2026 vs Sep 2025'],['Bankruptcy filings, business','pct','12 mo to Sep 2026 vs Sep 2025'],['Bankruptcy filings, nonbusiness','pct','12 mo to Sep 2026 vs Sep 2025'],['Business applications','pct','2025 vs 2024']];
+const UPBAD=new Set(['Unemployment rate (%)','Bankruptcy filings, total','Bankruptcy filings, business','Bankruptcy filings, nonbusiness']);
+const DOWNBAD=new Set(['Labor force','Average employment','Establishments','Average weekly wage ($)','Quarterly wages ($)','Home value, ZHVI ($)','Business applications']);
+const RAMP=['#6fae82','#bdb55a','#e0a24e','#d9743f','#b3262f'];
+const ramp=s=>RAMP[Math.min(4,Math.floor(s/20))];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const label=c=>c.n+', '+c.s;
+const bar=s=>'<div class="track"><i style="width:'+(s==null?0:s)+'%;background:'+(s==null?'transparent':ramp(s))+'"></i><u></u></div>';
+let DATA=[],MAP=new Map(),N=0;
 
-function pillarScore(c,p){
-  let num=0,den=0;
-  META.pillars.forEach((pp,i)=>{ if(pp===p && c.c[i]!=null){ num+=META.weights[i]*c.c[i]; den+=META.weights[i]; } });
-  return den? num/den : null;
-}
-function pillarWeight(p){ let w=0,t=0; META.pillars.forEach((pp,i)=>{ t+=META.weights[i]; if(pp===p) w+=META.weights[i]; }); return Math.round(100*w/t); }
-
-function kdCell(pair,type,name){
-  const cur=pair[0], pri=pair[1]; const dollar=name.indexOf('$')>-1;
-  const f=v=>{ if(v==null) return '—'; if(name.indexOf('Unemployment')===0) return fmt(v,1)+'%'; if(name.indexOf('Average employment')===0) return fmt(v,0); return (dollar?'$':'')+fmt(v,0); };
-  let ch='—', cls='';
-  if(cur!=null && pri!=null){
-    if(type==='pp'){ const d=cur-pri; ch=sg(d,1)+' pp'; cls=d>0.05?'up':(d<-0.05?'down':''); }
-    else if(pri>0){ const d=(cur-pri)/pri*100; ch=sg(d,1)+'%'; cls=''; }
+function kd(p,type,name){
+  const [c,pr]=p, d=name.indexOf('$')>-1;
+  const fm=v=>v==null?'—':name.indexOf('Unemployment')===0?f1(v,1)+'%':(d?'$':'')+f1(v,0);
+  let ch='—',cl='';
+  if(c!=null&&pr!=null){
+    if(type==='pp'){const x=c-pr;ch=sg(x,1)+' pp';if(UPBAD.has(name))cl=x>0.05?'up':x<-0.05?'down':'';}
+    else if(pr>0){const x=(c-pr)/pr*100;ch=sg(x,1)+'%';if(UPBAD.has(name))cl=x>0?'up':x<0?'down':'';else if(DOWNBAD.has(name))cl=x<0?'up':x>0?'down':'';}
   }
-  return {cur:f(cur),pri:f(pri),ch:ch,cls:cls,type:type};
+  return {c:fm(c),p:fm(pr),ch,cl};
 }
-const STRESS_UP = new Set(['Unemployment rate (%)','Bankruptcy filings, total','Bankruptcy filings, business','Bankruptcy filings, nonbusiness']);
-const STRESS_DOWN = new Set(['Labor force','Average employment','Establishments','Average weekly wage ($)','Quarterly wages ($)','Home value, ZHVI ($)','Business applications']);
-
-function card(c,cls){
-  const head='<div class="head"><div><h2>'+esc(c.n)+', '+esc(c.s)+'</h2><div class="fips">FIPS '+c.f+'</div></div>'+
-    (c.t===1 && c.sc!=null ? '<span class="pill '+c.bd+'">'+c.bd+'</span>' : '<span class="pill none">Not scored</span>')+'</div>';
-  let body='';
-  if(c.t===0){
-    body+='<div class="notice">Not scored: '+esc(c.x)+'. Key data below is still shown.</div>';
-  } else if(c.sc==null){
-    body+='<div class="notice">Not scored: too little data. Only '+Math.round(c.cv*100)+'% of the index weight has data for this county (60% needed). Available indicators are shown.</div>';
-  } else {
-    body+='<div class="score"><span class="num">'+fmt(c.sc,1)+'</span><span class="of">/ 100</span><span class="rank">Rank <b>'+fmt(c.rk,0)+'</b> of '+fmt(META.nScored,0)+' · stress percentile <b>'+fmt(c.pc,0)+'</b></span></div>';
-    body+='<div class="meter" role="img" aria-label="Stress percentile '+fmt(c.pc,0)+' of 100">'+BANDS.map(()=>'<i></i>').join('')+'<span class="pin" style="left:'+Math.max(0,Math.min(100,c.pc))+'%"></span></div>';
-    body+='<div class="meterlab"><span>Low</span><span>Guarded</span><span>Moderate</span><span>Elevated</span><span>High</span></div>';
-    body+='<div class="driver">Biggest driver: <b>'+esc(SHORT[META.labels.indexOf(c.dr)]?SHORT[META.labels.indexOf(c.dr)].t:c.dr)+'</b>. Data coverage '+Math.round(c.cv*100)+'% of index weight.</div>';
-  }
+function fullHtml(c){
+  let h='';
   if(c.t===1){
-    body+='<h3>Pillars (0–100, higher = more stress)</h3>';
-    PILLARS.forEach(p=>{
-      const s=pillarScore(c,p);
-      body+='<div class="row pillar"><div class="top"><div class="lab">'+p+'<small>'+pillarWeight(p)+'% of index</small></div><div class="val">'+(s==null?'—':'<b>'+fmt(s,0)+'</b>')+'</div></div>'+
-        '<div class="track"><i style="width:'+(s==null?0:s)+'%;background:'+(s==null?'transparent':ramp(s))+'"></i><b></b></div></div>';
+    h+='<h3>Scored indicators (percentile, 0–100)</h3>';
+    let last=-1;
+    IND.forEach((S,i)=>{
+      if(S.p!==last){h+='<div class="grp">'+PIL[S.p].t+' pillar · '+PIL[S.p].w+'</div>';last=S.p;}
+      const sc=c.c[i],v=c.v[i];
+      h+='<div class="ind"><div class="r"><div class="l">'+S.t+'<small>'+S.d+'</small></div><div class="v">'+(sc==null?'not scored':'<b>'+f1(sc,0)+'</b>')+'<small>'+(v==null?'no valid value':S.f(v)+' · median '+S.f(MED[i]))+'</small></div></div>'+bar(sc)+'</div>';
     });
-    body+='<h3>Indicators (percentile score; line marks the middle county)</h3>';
-    let last='';
-    META.pillars.forEach((p,i)=>{
-      if(p!==last){ body+='<div class="fips" style="margin:10px 0 6px;font-weight:600">'+p+'</div>'; last=p; }
-      const sc=c.c[i], v=c.v[i], m=META.median[i], S=SHORT[i];
-      body+='<div class="row"><div class="top"><div class="lab">'+S.t+'<small>'+S.dir+' · weight '+META.weights[i]+'</small></div>'+
-        '<div class="val">'+(sc==null?'<span title="No valid value">not scored</span>':'<b>'+fmt(sc,0)+'</b>')+'<small>'+(v==null?'no valid value':S.f(v)+' · median '+S.f(m))+'</small></div></div>'+
-        '<div class="track"><i style="width:'+(sc==null?0:sc)+'%;background:'+(sc==null?'transparent':ramp(sc))+'"></i><b></b></div></div>';
+    h+='<h3>Reference only (no weight in the score)</h3>';
+    REF.forEach((S,i)=>{
+      const sc=c.rs[i],v=c.rv[i];
+      h+='<div class="ind ref"><div class="r"><div class="l">'+S.t+'</div><div class="v">'+(sc==null?'—':f1(sc,0))+'<small>'+(v==null?'no valid value':S.f(v)+' · median '+S.f(RMED[i]))+'</small></div></div>'+bar(sc)+'</div>';
     });
   }
-  body+='<h3>Key data</h3><div class="tblwrap"><table><thead><tr><th></th><th>Latest</th><th>Year ago</th><th>Change</th></tr></thead><tbody>';
-  META.kd.forEach((k,i)=>{
-    const x=kdCell(c.k[i],k[1],k[0]);
-    let cl=x.cls; if(!cl && x.ch!=='—'){ const n=parseFloat(x.ch.replace('−','-')); if(STRESS_DOWN.has(k[0])) cl=n<0?'up':(n>0?'down':''); else if(STRESS_UP.has(k[0])) cl=n>0?'up':(n<0?'down':''); }
-    body+='<tr><td>'+k[0]+'<small>'+k[2]+'</small></td><td>'+x.cur+'</td><td>'+x.pri+'</td><td class="'+cl+'">'+x.ch+'</td></tr>';
-  });
-  body+='</tbody></table></div>';
-  return '<article class="card '+cls+'">'+head+body+'</article>';
+  h+='<h3>Key data</h3><table><thead><tr><th></th><th>Latest</th><th>Year ago</th><th>Change</th></tr></thead><tbody>';
+  KD.forEach((k,i)=>{const x=kd(c.k[i],k[1],k[0]);h+='<tr><td>'+k[0]+'<small>'+k[2]+'</small></td><td>'+x.c+'</td><td>'+x.p+'</td><td class="'+x.cl+'">'+x.ch+'</td></tr>';});
+  return h+'</tbody></table>';
 }
-
-function find(v){ return BYLABEL.get(v.trim().toLowerCase()); }
+function card(c,cls,open,id){
+  let h='<article class="card '+cls+'"><div class="head"><div><h2>'+esc(label(c))+'</h2><div class="fips">FIPS '+c.f+'</div></div>'+
+    (c.t===1?'<span class="pill '+c.bd+'">'+c.bd+'</span>':'<span class="pill none">Not scored</span>')+'</div>';
+  if(c.t===0) h+='<div class="notice">Not scored: '+esc(c.x)+'. Key data is still shown.</div>';
+  else{
+    h+='<div class="score"><span class="num">'+f1(c.sc,1)+'</span><span class="of">/ 100</span><span class="rank">Rank <b>'+f1(c.rk,0)+'</b> of '+f1(N,0)+' · percentile <b>'+f1(c.pc,0)+'</b></span></div>';
+    h+='<div class="meter" role="img" aria-label="Stress percentile '+f1(c.pc,0)+' of 100"><i></i><i></i><i></i><i></i><i></i><span class="pin" style="left:'+Math.max(0,Math.min(100,c.pc))+'%"></span></div>';
+    PIL.forEach((p,i)=>{const s=c.p[i];h+='<div class="pil"><span>'+p.t+' <small>'+p.w+'</small></span>'+bar(s)+'<b>'+(s==null?'—':f1(s,0))+'</b></div>';});
+    h+='<p class="drv">Highest-stress indicator: <b>'+IND[c.dr].t+'</b>'+(c.ni<7?' · '+c.ni+' of 7 indicators available':'')+'</p>';
+  }
+  h+='<button class="more" type="button" data-id="'+id+'" aria-expanded="'+open+'" aria-controls="full'+id+'">'+(open?'Hide full data':'Show full data')+'</button>';
+  h+='<div class="full" id="full'+id+'"'+(open?'':' hidden')+'>'+(open?fullHtml(c):'')+'</div></article>';
+  return h;
+}
+const find=v=>MAP.get(v.trim().toLowerCase());
+const state={};
 function render(){
-  const a=find(document.getElementById('inA').value);
-  const cmp=document.getElementById('cmp').checked;
-  const b=cmp? find(document.getElementById('inB').value):null;
-  let html='';
-  if(a) html+=card(a,'a'); else html+='<div class="notice">Choose a county from the list to see its score.</div>';
-  if(cmp){ html+= b? card(b,'b') : '<div class="notice">Choose a second county to compare.</div>'; }
-  document.getElementById('cards').innerHTML=html;
-  const h=document.getElementById('h2h');
-  if(cmp && a && b){
-    const part=(c,col)=>'<span style="color:'+col+'"><b>'+esc(label(c))+'</b></span> '+(c.sc==null?'not scored':'<b>'+fmt(c.sc,1)+'</b>');
+  const a=find(inA.value),cmp=cmpBox.checked,b=cmp?find(inB.value):null,all=allBox.checked;
+  const open=id=>all||!!state[id];
+  let h=a?card(a,'a',open('A'),'A'):'<div class="notice">Choose a county from the list.</div>';
+  if(cmp)h+=b?card(b,'b',open('B'),'B'):'<div class="notice">Choose a second county.</div>';
+  cards.innerHTML=h;
+  cards.querySelectorAll('.more').forEach(btn=>btn.addEventListener('click',()=>{
+    const id=btn.dataset.id,c=id==='A'?a:b,fl=document.getElementById('full'+id);
+    const o=fl.hidden;fl.hidden=!o;state[id]=o;btn.setAttribute('aria-expanded',o);btn.textContent=o?'Hide full data':'Show full data';
+    if(o&&!fl.innerHTML)fl.innerHTML=fullHtml(c);
+  }));
+  const hh=document.getElementById('h2h');
+  if(cmp&&a&&b){
+    const part=(c,col)=>'<span style="color:'+col+'"><b>'+esc(label(c))+'</b></span> '+(c.t===1?'<b>'+f1(c.sc,1)+'</b>':'not scored');
     let g='';
-    if(a.sc!=null && b.sc!=null){ const d=a.sc-b.sc; g='<span>Gap <b>'+fmt(Math.abs(d),1)+'</b> points: '+esc(label(d>=0?a:b))+' is the more stressed county.</span>'; }
-    h.innerHTML=part(a,'var(--a)')+part(b,'var(--b)')+g; h.hidden=false;
-  } else h.hidden=true;
-  document.getElementById('fieldB').hidden=!cmp;
+    if(a.t===1&&b.t===1){const d=a.sc-b.sc;g='<span>Gap <b>'+f1(Math.abs(d),1)+'</b> pts: '+esc(label(d>=0?a:b))+' is more stressed.</span>';}
+    hh.innerHTML=part(a,'var(--a)')+part(b,'var(--b)')+g;hh.hidden=false;
+  }else hh.hidden=true;
+  fieldB.hidden=!cmp;
 }
-function init(){
+const inA=document.getElementById('inA'),inB=document.getElementById('inB'),cmpBox=document.getElementById('cmp'),allBox=document.getElementById('all'),cards=document.getElementById('cards'),fieldB=document.getElementById('fieldB');
+fetch('counties.json').then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{
+  DATA=d;N=d.filter(c=>c.t===1).length;
   const dl=document.getElementById('dl');
-  DATA.forEach(c=>{ BYLABEL.set(label(c).toLowerCase(),c); const o=document.createElement('option'); o.value=label(c); dl.appendChild(o); });
-  document.getElementById('sub').textContent='Stress index v3 · '+fmt(META.nScored,0)+' scored counties · higher score = more stress';
-  document.getElementById('inA').value='Early County, GA';
-  document.getElementById('inB').value='Ashe County, NC';
-  ['inA','inB'].forEach(id=>document.getElementById(id).addEventListener('input',render));
-  document.getElementById('cmp').addEventListener('change',render);
+  d.forEach(c=>{MAP.set(label(c).toLowerCase(),c);const o=document.createElement('option');o.value=label(c);dl.appendChild(o);});
+  document.getElementById('sub').textContent='Stress index v4 · '+f1(N,0)+' scored counties · higher score = more stress';
+  inA.value='Early County, GA';inB.value='Ashe County, NC';
+  [inA,inB].forEach(e=>e.addEventListener('input',()=>{state.A=state.B=false;render();}));
+  cmpBox.addEventListener('change',render);allBox.addEventListener('change',render);
   render();
-}
-fetch('counties.json').then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(d=>{ DATA=d; init(); })
-  .catch(()=>{ document.getElementById('sub').textContent='County data could not be loaded. Reload the page.'; });
+}).catch(()=>{document.getElementById('sub').textContent='County data could not be loaded. Reload the page.';});
 </script>
 </body>
 </html>
